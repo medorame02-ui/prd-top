@@ -1,0 +1,67 @@
+/* [PRD] TOP 15 — оформление окна топа (грузится с jsdelivr) */
+html, body { margin: 0; padding: 0; min-height: 100%; height: 100%; }
+html { background-color: #04060c; }
+body {
+	background: #04060c url(bg.jpg) no-repeat center center;
+	background-size: cover;
+	background-attachment: fixed;
+	color: #f2f2f7;
+	font: bold 13px Verdana, Tahoma, sans-serif;
+	overflow: hidden;
+}
+
+/* таблица узкая и по центру — по бокам видно картинку фона */
+#a { position: relative; max-width: 36em; margin: 0 auto; padding: 0.4em 0.5em 0.6em; }
+
+/* туман */
+.fog {
+	position: fixed; left: -50%; width: 200%; height: 140px; bottom: -20px; z-index: 1; pointer-events: none;
+	background: radial-gradient(ellipse at center, rgba(170, 190, 230, 0.18), rgba(170, 190, 230, 0) 70%);
+	animation: fog 22s linear infinite;
+}
+.fog.f2 { bottom: 40px; opacity: .6; animation-duration: 34s; animation-direction: reverse; }
+@keyframes fog { 0% { transform: translateX(0); } 50% { transform: translateX(12%); } 100% { transform: translateX(0); } }
+
+.ttl { position: relative; z-index: 2; text-align: center; }
+.ttl h1 {
+	margin: 0;
+	font: normal 2.4em Impact, 'Arial Black', sans-serif;
+	letter-spacing: 0.1em;
+	color: #ffe0ea;
+	text-shadow: 0 0 6px #ff2f5a, 0 0 18px #c4103a, 2px 2px 0 #000;
+	animation: flick 5s infinite;
+}
+@keyframes flick { 0%, 92%, 100% { opacity: 1; } 93% { opacity: .4; } 94% { opacity: 1; } 96% { opacity: .6; } }
+.sub { color: #e6e6f0; font-size: 0.85em; text-shadow: 0 1px 3px #000; }
+.sub b { color: #ff5a7e; }
+
+table {
+	position: relative; z-index: 2; width: 100%; margin-top: 0.3em;
+	border-collapse: separate; border-spacing: 0 0.15em;
+	text-shadow: 0 1px 2px #000;
+}
+th {
+	padding: 0.3em 0.4em; background: rgba(160, 12, 40, 0.95); color: #fff;
+	font-size: 0.78em; text-transform: uppercase; letter-spacing: 0.05em;
+	border-bottom: 2px solid #ff4d6d;
+}
+td { padding: 0.2em 0.45em; background: rgba(4, 4, 12, 0.86); text-align: center; white-space: nowrap; }
+tr td:first-child { border-radius: 5px 0 0 5px; }
+tr td:last-child  { border-radius: 0 5px 5px 0; }
+td.nick, th.nick { text-align: left; max-width: 12em; overflow: hidden; text-overflow: ellipsis; }
+td.pos { width: 2em; color: #ff8aa2; }
+td.rk { color: #ffd34d; }
+.cup { width: 1.3em; height: 1.3em; vertical-align: middle; }
+
+tr.t1 td { background: rgba(110, 76, 6, 0.92); }
+tr.t2 td { background: rgba(70, 80, 104, 0.92); }
+tr.t3 td { background: rgba(100, 48, 20, 0.92); }
+tr.t1 td.nick { color: #ffd34d; }
+tr.t2 td.nick { color: #eef2fa; }
+tr.t3 td.nick { color: #f3a86c; }
+
+.foot {
+	position: relative; z-index: 2; margin-top: 0.4em; text-align: center;
+	color: #ffd0dc; font: 1.4em Impact, 'Arial Black', sans-serif; letter-spacing: 0.15em;
+	text-shadow: 0 0 10px #ff2f5a, 0 2px 3px #000;
+}
